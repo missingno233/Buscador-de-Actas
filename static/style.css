@@ -5,7 +5,7 @@
   --tinta: #eaf5ec;
   --tinta-suave: #a3bfab;
   --linea: #2f4d3b;
-  --acento: #7CFC9A;
+  --acento: #129c32;
   --acento-oscuro: #b6ffc8;
   --texto-boton: #07140c;
   --resalte: #3d4a17;
@@ -141,7 +141,20 @@ button.secundario:hover { background: var(--aviso-fondo); }
 .nota { margin: .5rem 0 0; font-size: .9rem; color: var(--tinta-suave); }
 code { font-size: .9em; }
 
+/* Arbolito navideño */
+.navidad { text-align: center; padding: 1rem 1rem 3rem; }
+.arbol {
+  display: inline-block;
+  margin: 0;
+  text-align: left;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 1rem;
+  line-height: 1.1;
+}
+.mensaje-navidad { margin: .75rem 0 0; font-weight: 700; font-size: 1.2rem; color: #ffffff; }
+
 @media (max-width: 30rem) {
   .busqueda, .fila { flex-direction: column; }
   .pie { flex-direction: column; gap: .25rem; }
+  .arbol { font-size: .7rem; }
 }

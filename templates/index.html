@@ -3,24 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
- 
   <title>Buscador de Actas</title>
-  
   <link rel="preconnect" href="https://fonts.googleapis.com">
- 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
 </head>
-
 <body>
-
   <header class="encabezado">
-    <h1>Buscador de actas</h1>
-    <p>Encuentra decisiones y acuerdos dentro de los PDF publicados, aunque escribas mal una palabra.</p>
+    <h1>¿Qué acta buscas?</h1>
+    <p>Escribe lo que recuerdes. Aunque se te vaya una letra, yo lo encuentro.</p>
   </header>
 
   <main>
@@ -33,7 +25,7 @@
     </form>
 
     {% if consulta and not resultados %}
-      <p class="vacio">No se encontraron coincidencias para «{{ consulta }}». Prueba con menos palabras o revisa la ortografía.</p>
+      <p class="vacio">No encontré nada para «{{ consulta }}». Prueba con otra palabra o con menos palabras.</p>
     {% endif %}
 
     {% if resultados %}
@@ -81,15 +73,47 @@
     </details>
   </main>
 
+  <footer class="navidad" aria-hidden="true">
+    <pre class="arbol" id="arbol"></pre>
+    <p class="mensaje-navidad" id="mensaje-navidad">¡Feliz Navidad!</p>
+  </footer>
+
   <script>
+    var coloresLuz = ["#ff5c5c", "#ffe14d", "#5ce1ff"];
+
+    function dibujarArbol() {
+      var pre = document.getElementById("arbol");
+      pre.textContent = "";
+      for (var i = 1; i < 30; i += 2) {
+        pre.appendChild(document.createTextNode(" ".repeat(15 - Math.floor(i / 2))));
+        for (var j = 0; j < i; j++) {
+          var s = document.createElement("span");
+          if (Math.random() < 0.5) {
+            s.textContent = "o";
+            s.style.color = coloresLuz[Math.floor(Math.random() * coloresLuz.length)];
+          } else {
+            s.textContent = "*";
+            s.style.color = "#4ade80";
+          }
+          pre.appendChild(s);
+        }
+        pre.appendChild(document.createTextNode("\n"));
+      }
+    }
+
+    dibujarArbol();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(dibujarArbol, 500);
+    }
+
+    document.querySelectorAll("[data-puntaje]").forEach(function (el) {
+      el.style.width = el.dataset.puntaje + "%";
+    });
+
     document.getElementById("form-raspar").addEventListener("submit", function () {
       var b = document.getElementById("btn-raspar");
       b.textContent = "Descargando…";
       b.disabled = true;
-    });
-
-    document.querySelectorAll("[data-puntaje]").forEach(function (el) {
-    el.style.width = el.dataset.puntaje + "%";
     });
   </script>
 </body>
