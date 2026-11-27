@@ -2,31 +2,95 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+ 
   <title>Buscador de Actas</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+ 
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
 </head>
+
 <body>
-  <h1>Buscador de Actas</h1>
-  {% if mensaje %}<p>{{ mensaje }}</p>{% endif %}
-  <form method="get" action="/">
-    <input type="text" name="q" value="{{ consulta }}" placeholder="Buscar en actas...">
-    <button type="submit">Buscar</button>
-  </form>
-  <form method="post" action="/urls">
-    <input type="text" name="nueva_url" placeholder="https://...">
-    <button type="submit">Agregar URL</button>
-  </form>
-  <form method="post" action="/raspar">
-    <button type="submit">Descargar PDFs</button>
-  </form>
-  {% if consulta and not resultados %}
-    <p>No se encontraron coincidencias para "{{ consulta }}".</p>
-  {% endif %}
-  {% for r in resultados %}
-    <div>
-      <strong>{{ r.titulo }}</strong> — {{ r.puntaje }}% (pág. {{ r.pagina }})
-      <p>{{ r.extracto }}</p>
-      <a href="{{ r.url_origen }}" target="_blank">URL original</a>
-    </div>
-  {% endfor %}
+
+  <header class="encabezado">
+    <h1>Buscador de actas</h1>
+    <p>Encuentra decisiones y acuerdos dentro de los PDF publicados, aunque escribas mal una palabra.</p>
+  </header>
+
+  <main>
+    {% if mensaje %}<p class="aviso" role="status">{{ mensaje }}</p>{% endif %}
+
+    <form class="busqueda" method="get" action="/">
+      <label class="oculto" for="q">Buscar en actas</label>
+      <input id="q" type="text" name="q" value="{{ consulta }}" placeholder="Escribe una palabra o frase" autofocus>
+      <button type="submit">Buscar</button>
+    </form>
+
+    {% if consulta and not resultados %}
+      <p class="vacio">No se encontraron coincidencias para «{{ consulta }}». Prueba con menos palabras o revisa la ortografía.</p>
+    {% endif %}
+
+    {% if resultados %}
+      <p class="conteo">{{ resultados|length }} resultado{{ '' if resultados|length == 1 else 's' }} para «{{ consulta }}»</p>
+      <ol class="resultados">
+        {% for r in resultados %}
+          <li class="resultado">
+            <div class="cabecera">
+              <h2>{{ r.titulo }}</h2>
+              <span class="puntaje" title="Similitud con tu búsqueda">{{ r.puntaje }}%</span>
+            </div>
+            <div class="barra" aria-hidden="true"><span data-puntaje="{{ r.puntaje }}"></span></div>
+            <p class="extracto">{{ r.extracto }}</p>
+            <p class="pie">
+              <span>Página {{ r.pagina }}</span>
+              <a href="{{ r.url_origen }}" target="_blank" rel="noopener">Abrir PDF original</a>
+            </p>
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+
+    <details class="admin">
+      <summary>Administrar fuentes</summary>
+      <div class="admin-cuerpo">
+        <form method="post" action="/urls">
+          <label for="nueva_url">Agregar una página de actas</label>
+          <div class="fila">
+            <input id="nueva_url" type="text" name="nueva_url" placeholder="https://...">
+            <button type="submit" class="secundario">Agregar URL</button>
+          </div>
+        </form>
+
+        {% if urls_semilla %}
+          <ul class="urls">
+            {% for u in urls_semilla %}<li>{{ u }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+
+        <form method="post" action="/raspar" id="form-raspar">
+          <button type="submit" class="secundario" id="btn-raspar">Descargar PDFs</button>
+          <p class="nota">Puede tardar un momento. Después ejecuta <code>indexer.py</code> para actualizar el índice.</p>
+        </form>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    document.getElementById("form-raspar").addEventListener("submit", function () {
+      var b = document.getElementById("btn-raspar");
+      b.textContent = "Descargando…";
+      b.disabled = true;
+    });
+
+    document.querySelectorAll("[data-puntaje]").forEach(function (el) {
+    el.style.width = el.dataset.puntaje + "%";
+    });
+  </script>
 </body>
 </html>
