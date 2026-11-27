@@ -1,5 +1,6 @@
 import sqlite3
 import unicodedata
+import re
 
 from Levenshtein import ratio
 
@@ -51,8 +52,10 @@ def buscar_actas(consulta, umbral_difuso=0.65, limite=25):
         if not texto_norm:
             continue
 
-        if q_norm in texto_norm:
+        if re.search(r"\b" + re.escape(q_norm)+ "\b", texto_norm):
             puntaje = 1.0
+        elif q_norm in texto_norm:
+            puntaje = 0.8
         else:
             tokens = texto_norm.split()
             if not tokens:
