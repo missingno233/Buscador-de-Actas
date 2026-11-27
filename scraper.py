@@ -20,6 +20,12 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) BuscadorActas/1.0"
 }
 RUTAS_IGNORAR = ("/contacto", "/login", "/wp-login", "/feed", "/calendar")
+PALABRAS_CLAVE = ("acta", "sesi", "acuerdo")
+
+
+def es_relevante(url, texto):
+    contenido = (url + " " + (texto or "")).lower()
+    return any(p in contenido for p in PALABRAS_CLAVE)
 
 
 def init_db():
@@ -113,7 +119,7 @@ def descargar_pdf(conn, url_pdf, texto_enlace, timeout=8):
         return "error"
 
 
-def raspar_actas(max_profundidad=2, max_paginas=25, pausa=0.5, timeout=6):
+def raspar_actas(max_profundidad=2, max_paginas=40, pausa=0.5, timeout=6):
     conn = init_db()
     semillas = cargar_urls()
     if not semillas:
@@ -176,6 +182,8 @@ def raspar_actas(max_profundidad=2, max_paginas=25, pausa=0.5, timeout=6):
                 continue
 
             texto_a = " ".join(tag_a.get_text(" ", strip=True).split())
+            if not es_relevante(abs_url, texto_a):
+                continue
             if parsed.path.lower().endswith(".pdf"):
                 estado = descargar_pdf(conn, abs_url, texto_a or os.path.basename(parsed.path), timeout=timeout + 2)
                 if estado == "descargado":
