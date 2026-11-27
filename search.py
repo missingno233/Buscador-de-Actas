@@ -2,6 +2,8 @@ import sqlite3
 import unicodedata
 import re
 
+from indexer import asegurar_tablas
+
 from Levenshtein import ratio
 
 from scraper import DB_PATH
@@ -33,6 +35,7 @@ def buscar_actas(consulta, umbral_difuso=0.65, limite=25):
         return []
 
     conn = sqlite3.connect(DB_PATH)
+    asegurar_tablas(conn)
     conn.row_factory = sqlite3.Row
     cur = conn.cursor()
     cur.execute(

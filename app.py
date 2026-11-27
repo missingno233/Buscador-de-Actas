@@ -14,13 +14,18 @@ def index():
     umbral = float(request.args.get("umbral", "0.65") or "0.65")
     resultados = buscar_actas(consulta, umbral_difuso=umbral) if consulta else []
     urls_semilla = cargar_urls()
+
+    mensaje = request.args.get("msg", "")
+    if "q" in request.args  and not consulta:
+        mensaje = "Escribe algo para buscar"
+
     return render_template(
         "index.html",
         consulta=consulta,
         umbral=umbral,
         resultados=resultados,
         urls_semilla=urls_semilla,
-        mensaje=request.args.get("msg", ""),
+        mensaje = mensaje,
     )
 
 
