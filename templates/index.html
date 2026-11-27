@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscador de Actas</title>
+</head>
+<body>
+  <h1>Buscador de Actas</h1>
+  {% if mensaje %}<p>{{ mensaje }}</p>{% endif %}
+  <form method="get" action="/">
+    <input type="text" name="q" value="{{ consulta }}" placeholder="Buscar en actas...">
+    <button type="submit">Buscar</button>
+  </form>
+  <form method="post" action="/urls">
+    <input type="text" name="nueva_url" placeholder="https://...">
+    <button type="submit">Agregar URL</button>
+  </form>
+  <form method="post" action="/raspar">
+    <button type="submit">Descargar PDFs</button>
+  </form>
+  {% if consulta and not resultados %}
+    <p>No se encontraron coincidencias para "{{ consulta }}".</p>
+  {% endif %}
+  {% for r in resultados %}
+    <div>
+      <strong>{{ r.titulo }}</strong> — {{ r.puntaje }}% (pág. {{ r.pagina }})
+      <p>{{ r.extracto }}</p>
+      <a href="{{ r.url_origen }}" target="_blank">URL original</a>
+    </div>
+  {% endfor %}
+</body>
+</html>
