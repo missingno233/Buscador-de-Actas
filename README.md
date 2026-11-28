@@ -55,7 +55,7 @@ El proyecto utiliza la versión 3.13.4 de Python. Para preparar su equipo siga l
 **5. Almacenamiento y control de archivos**
 
 - ¿Qué hay en la carpeta `data/`?
-	contiene los archivos necesarios del proyecto, aquellos como el catalogo de URLs el cual es perteneciente a (data/urls.json), la base de datos con el texto que se extrae de las actas perteneciente a (data/actas.db y la carpeta donde se almacenan los PDFs que han sido descargados.
+	contiene los archivos necesarios del proyecto, aquellos como el catalogo de URLs el cual es perteneciente a (data/urls.json), la base de datos con el texto que se extrae de las actas perteneciente a data/actas.db y la carpeta donde se almacenan los PDFs que han sido descargados.
 - ¿Qué guarda la base de datos y qué tablas tiene?
 	guarda los registros de documentos y el contenido indexado a estos, como pueden ser nombre del PDF, enlace, ruta local etc,
 - ¿Cómo evitan descargar dos veces el mismo PDF, y cómo evitan que dos archivos distintos con el mismo nombre se sobrescriban? Revisa en `scraper.py` cómo se arma el nombre del archivo y qué campo es único en la tabla.
@@ -66,6 +66,12 @@ La manera en la que funciona la búsqueda es la siguiente:
 	Para buscar adecuadamente tenemos que eliminar los acentos de las palabras tanto de las actas como en la consulta, esto hace que "Otorrinolaringólogo" sea igual a "Otorrinolaringologo".
 2.   Si la palabra o frase aparece completa -> 100%
 	Dentro de la fase de pruebas del software, intenté buscar la palabra "palo" esperando que no hubieran resultados, sorprendentemente el código encontró muchas coincidencias dando falsos positivos. El código decía que la palabra "palo" y el apellido "Palomares" eran 100% similares. Después de corregirlo si una palabra aparece dentro de otra da algo cercano a un 80%.
+3. ¿No aparece? Prueba Levenshtein
+	Levenshtein nos ayuda a identificar cuantas modificaciones necesita una palabra para convertirse en la palabra que estamos buscando. Existe una variable dentro del algoritmo que se llama ratio el cual nos devuelve un valor entre 0 y 1, donde 1 es idéntico. Por ejemplo "feria" y "fiera".
+4.  Umbral
+	Cuando buscamos una palabra, dejamos un threshold de 65% de parecido con las palabras que encontramos dentro de actas.db
+5. Orden
+	Como requisito del proyecto debemos ordenar de mayor a menor porcentaje de similitud, en dado caso que dos resultados sean iguales, se decide sobre el nombre del archivo.
 - Esta es la sección que el proyecto pide documentar. Contesta con tus palabras:
     - ¿Qué pasa si la palabra aparece completa?
     - ¿Qué hacen con Levenshtein cuando no aparece?
