@@ -47,12 +47,14 @@ El proyecto utiliza la versión 3.13.4 de Python. Para preparar su equipo siga l
 
 **4.1 Qué páginas se usan como fuente**
 
-- Las semillas actuales y por qué elegieron esas. Piensa en cómo le explicarías a otra persona por qué no basta la página principal.
+- La fuente principal utilizada en este proyecto proviene de la URL "https://fi-ing.unison.mx/actas/" la cual es la pagina de actas de la facultad interdisciplinaria de ingeniería, esta se puede encontrar en la sección de (data/urls.json) así como todas las actas que se pueden agregar manualmente mediante la pagina, es recomendable utilizar mas actas además de la proporcionada por la pagina principal debido a que esta prioriza avisos generales, noticias o convocatorias, si deseas agilizar el proceso agregar la URL principal del departamento correspondiente podría ayudar a evitar búsquedas innecesarias e incluso puede que la información que estés buscando no este disponible o al alcance de la URL proporcionada por la pagina principal, lo cual para esto, deberías agregar la URL al sitio necesario.
 
 **5. Almacenamiento y control de archivos**
 
 - ¿Qué hay en la carpeta `data/`?
+	contiene los archivos necesarios del proyecto, aquellos como el catalogo de URLs el cual es perteneciente a (data/urls.json), la base de datos con el texto que se extrae de las actas perteneciente a (data/actas.db y la carpeta donde se almacenan los PDFs que han sido descargados.
 - ¿Qué guarda la base de datos y qué tablas tiene?
+	guarda los registros de documentos y el contenido indexado a estos, como pueden ser nombre del PDF, enlace, ruta local etc.
 - ¿Cómo evitan descargar dos veces el mismo PDF, y cómo evitan que dos archivos distintos con el mismo nombre se sobrescriban? Revisa en `scraper.py` cómo se arma el nombre del archivo y qué campo es único en la tabla.
 
 **6. Criterio de similitud y orden**
@@ -65,9 +67,13 @@ El proyecto utiliza la versión 3.13.4 de Python. Para preparar su equipo siga l
 
 **7. Limitaciones conocidas**
 
-- PDFs escaneados sin texto: ¿qué pasa con ellos?
-- El filtro por palabras clave: ¿qué ventaja y qué riesgo tiene?
-- La búsqueda recorre todo el texto cada vez: ¿qué implica con muchas actas?
+- PDFs escaneados sin texto: ¿qué pasa con ellos? Cuando un PDF sin texto es escaneado por el programa, este regresara texto, en primera instancia, el archivo se escanea, se descarga y guarda pero no se toma en cuenta al buscar una palabra, es decir, no queda indexado, pero, esto se puede solucionar si antes se pasa por un proceso de OCR.
+- El filtro por palabras clave: ¿qué ventaja y qué riesgo tiene? 
+	Ventaja:
+		Es mucho mas rápido, ya que nos permite filtrar grandes cantidades de información, buscando en base a una palabra sin necesidad de leer todo el documento, además que nos muestra con precisión en que documento y pagina esta.
+	Desventaja:
+		Este método puede dejar de lado información relevante, ya que si el acta habla del mismo tema usando sinónimos, siglas o una redacción distinta a la habitual. El buscador puede ignorar completamente el documento aunque la información descrita sea relevante para el tema o la investigación.
+- La búsqueda recorre todo el texto cada vez: ¿qué implica con muchas actas? Evaluar el texto indexado es rápido y conciso, sin embargo solo funciona bien a escala pequeña o mediana, debido a que con muchas actas implica tiempos de respuesta más lentos y un incremento de CPU/memoria al tener que revisar más contenido en cada búsqueda. 
 
 **8. Extras implementados**
 
