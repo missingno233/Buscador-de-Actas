@@ -35,9 +35,6 @@ El proyecto utiliza la versión 3.13.4 de Python. Para preparar su equipo siga l
 	4. Una vez realizados los pasos anteriores, abra una terminal dentro de VS Code y escriba el comando
 		 `python app.py`
 
-- ¿Qué versión de Python usan?
-- ¿Cómo se crea y activa el entorno virtual en Windows? (ustedes usan `.venvActas`)
-- ¿Qué comando instala las dependencias desde `requirements.txt`?
 
 **4. Uso, paso a paso**
 
@@ -58,7 +55,11 @@ El proyecto utiliza la versión 3.13.4 de Python. Para preparar su equipo siga l
 - ¿Cómo evitan descargar dos veces el mismo PDF, y cómo evitan que dos archivos distintos con el mismo nombre se sobrescriban? Revisa en `scraper.py` cómo se arma el nombre del archivo y qué campo es único en la tabla.
 
 **6. Criterio de similitud y orden**
-
+La manera en la que funciona la búsqueda es la siguiente:
+1. Antes de comparar se "normaliza"
+	Para buscar adecuadamente tenemos que eliminar los acentos de las palabras tanto de las actas como en la consulta, esto hace que "Otorrinolaringólogo" sea igual a "Otorrinolaringologo".
+2.   Si la palabra o frase aparece completa -> 100%
+	Dentro de la fase de pruebas del software, intenté buscar la palabra "palo" esperando que no hubieran resultados, sorprendentemente el código encontró muchas coincidencias dando falsos positivos. El código decía que la palabra "palo" y el apellido "Palomares" eran 100% similares. Después de corregirlo si una palabra aparece dentro de otra da algo cercano a un 80%.
 - Esta es la sección que el proyecto pide documentar. Contesta con tus palabras:
     - ¿Qué pasa si la palabra aparece completa?
     - ¿Qué hacen con Levenshtein cuando no aparece?
