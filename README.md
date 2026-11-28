@@ -1,4 +1,4 @@
-**1. Título y integrantes**
+**1. Título: Buscador de actas**
 
 Equipo: Bláel
 Integrantes: Oscar Bladimir Sañudo Martínez, Gael Gonzalez Guerrero
