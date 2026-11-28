@@ -1,7 +1,6 @@
 {
-  "seed_urls": [ 
-    "https://fi-ing.unison.mx/historial-de-acuerdos-de-sesiones-del-h-consejo-divisional-de-ingenieria-2018-2023/",
-    "https://fi-ing.unison.mx/2018-3/"  
-  
+  "seed_urls": [
+    "https://fi-ing.unison.mx/2018-3/"
+    
   ]
 }

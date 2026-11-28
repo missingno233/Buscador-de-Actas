@@ -11,30 +11,59 @@ Una vez encontradas son descargadas, indexadas permitiendo buscar dentro de los 
 El código muestra mediante una aplicación web hecha con Flask un porcentaje de similitud, en qué página se encuentra la palabra y permite abrir el PDF con un solo clic. Como requisito, dentro del código existe una carpeta la cual contiene tanto la base de datos del texto extraído de las actas, como las mismas actas en formato PDF.
 
 **3. Instalación**
-El proyecto utiliza la versión 3.13.4 de Python. Para preparar su equipo siga las instrucciones:
-	**Creación de ambiente virtual**
-	1. Asegúrese de estar en el directorio del proyecto.
-		1.1 Abra la carpeta donde se encuentra el proyecto
-		1.2 Manteniendo presionada la tecla `Shift` dé clic derecho dentro de la carpeta del proyecto
-		1.3 Seleccione la opción de `Abrir en Terminal` esto abrirá una terminal de PowerShell
-		1.4 Una vez en la terminal ejecute el comando 
-		`python -m venv .venvActas` 
-		1.5 Por último active el entorno primero ejecute
-		`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
-		e inmediatamente después ejecute este comando
-		`.\.venvActas\Scripts\Activate.ps1` 
-		al seguir los pasos podrá ver la leyenda (.venvActas) en la terminal
-	**Instalación de dependencias**
-	2. Ya creado el ambiente de desarrollo ejecute el siguiente comando 
-		`python -m pip install -r requirements.txt`
-		2.1 El comando anterior a veces falla y no logra instalar las dependencias. En ese caso ejecute este comando 
-		`python -m pip install flask requests beautifulsoup4 Levenshtein pypdf`
-	**Selección del intérprete de VS Code**
-	3. Dentro de Visual Studio Code presione `Ctrl + Shift + P` y escriba **Python: Select Interpreter** y elija la opción `.\.venvActas\Scripts\python.exe` 
-	**Correr el programa**
-	4. Una vez realizados los pasos anteriores, abra una terminal dentro de VS Code y escriba el comando
-		 `python app.py`
+El proyecto utiliza la versión 3.13.4 de Python. Para preparar su equipo, siga las instrucciones:
 
+### Creación de ambiente virtual
+
+1. Asegúrese de estar en el directorio del proyecto:
+   - **1.1** Abra la carpeta donde se encuentra el proyecto.
+   - **1.2** Manteniendo presionada la tecla `Shift`, dé clic derecho dentro de la carpeta del proyecto.
+   - **1.3** Seleccione la opción **Abrir en Terminal**; esto abrirá una terminal de PowerShell.
+   - **1.4** Una vez en la terminal, ejecute el comando:
+
+     ```powershell
+     python -m venv .venvActas
+     ```
+
+   - **1.5** Por último, active el entorno. Primero ejecute:
+
+     ```powershell
+     Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+     ```
+
+     e inmediatamente después ejecute este comando:
+
+     ```powershell
+     .\.venvActas\Scripts\Activate.ps1
+     ```
+
+     Al seguir los pasos podrá ver la leyenda `(.venvActas)` en la terminal.
+
+### Instalación de dependencias
+
+2. Ya creado el ambiente de desarrollo, ejecute el siguiente comando:
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+
+   - **2.1** El comando anterior a veces falla y no logra instalar las dependencias. En ese caso, ejecute este comando:
+
+     ```powershell
+     python -m pip install flask requests beautifulsoup4 Levenshtein pypdf
+     ```
+
+### Selección del intérprete de VS Code
+
+3. Dentro de Visual Studio Code, presione `Ctrl + Shift + P`, escriba **Python: Select Interpreter** y elija la opción `.\.venvActas\Scripts\python.exe`.
+
+### Correr el programa
+
+4. Una vez realizados los pasos anteriores, abra una terminal dentro de VS Code y escriba el comando:
+
+   ```powershell
+   python app.py
+   ```
 
 **4. Uso, paso a paso**
 
@@ -91,3 +120,6 @@ La manera en la que funciona la búsqueda es la siguiente:
 **8. Extras implementados**
 
 - Todo lo que hicieron además de lo mínimo, como el tema oscuro y el arbolito. Anota el que sea más relevante para la evaluación.
+```
+- Console.WriteLine()
+```
