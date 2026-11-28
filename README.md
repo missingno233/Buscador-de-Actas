@@ -39,8 +39,14 @@ El proyecto utiliza la versión 3.13.4 de Python. Para preparar su equipo siga l
 **4. Uso, paso a paso**
 
 - El orden de los comandos importa. ¿Cuál va primero, cuál después, y qué imprime cada uno al terminar?
-- Cómo se agrega una URL nueva: tanto desde "Administrar fuentes" en la página como editando `data/urls.json`.
-- Cómo se incorporan actas nuevas y qué pasa si vuelven a correr el scraper (no deben duplicarse).
+	1. **Recopilación de descargas:** se ejecuta primero en **scraper.py** porque necesitas tener los archivos PDF locales y su registro inicial antes de indexarlos. Imprime el avance de las distintas descargas, manejo de errores o enlaces omitidos, y un resumen/conteo de documentos descargados u omitidos al finalizar.
+	2. **Extracción, indexación y recopilación de contenido:** esto se encuentra en la carpeta de **indexer.py** y va después de descargar para leer los PDFs nuevos o pendientes, guardar su texto en "data/actas.db" y reportar PDFs sin texto extraíble si aplica. Imprime el progreso de indexación y un resumen final de actas indexadas la cual se verifica en indexer.py.
+	3. **Inicialización del buscador web:** se encuentra en **app.py** y se ejecuta al final del todo, ya que las búsquedas se hacen contra el índice persistente en "data/actas.db" sin volver a ejecutar el _scraper_ en cada consulta. Imprime la información obtenida del servidor flask.
+- Cómo se agrega una URL nueva.
+	1. **Desde "Agregar URL":** en la pagina web desde la opción agregar URL, puedes introducir la URL de la cual deseas extraer información extra, la aplicación la guarda en la configuración "data/urls.json" sin tocar código y te permite desplegar la actualización de la URL desde ahí mismo.
+	2. **Editando el archivo `data/urls.json` manualmente:** abres "data/urls.json", agregas la nueva dirección URL dentro de la estructura JSON de fuentes manteniendo el formato válido y guardas el archivo para que las siguientes ejecuciones del _scraper_ la tomen en cuenta.
+- Cómo se incorporan actas nuevas y qué pasa si vuelven a correr el scraper.
+	una vez agregada la URL nueva o se hayan publicado nuevos documentos PDF en la fuente agregada por defecto, vuelves a ejecutar el proceso de descarga **scraper.py** o desde la interfaz y después el de indexación **indexer.py** para que se incorporen solo los documentos nuevos al almacenamiento y la base de datos. Al volver a ejecutar el scraper el sistema verifica el registro persistente y la existencia local de cada documento, por lo que omite los PDFs ya descargados y no genera duplicados o sobrescribe aquellos documentos distintos cuyos nombres son iguales.
 
 **4.1 Qué páginas se usan como fuente**
 
@@ -51,7 +57,7 @@ El proyecto utiliza la versión 3.13.4 de Python. Para preparar su equipo siga l
 - ¿Qué hay en la carpeta `data/`?
 	contiene los archivos necesarios del proyecto, aquellos como el catalogo de URLs el cual es perteneciente a (data/urls.json), la base de datos con el texto que se extrae de las actas perteneciente a (data/actas.db y la carpeta donde se almacenan los PDFs que han sido descargados.
 - ¿Qué guarda la base de datos y qué tablas tiene?
-	guarda los registros de documentos y el contenido indexado a estos, como pueden ser nombre del PDF, enlace, ruta local etc.
+	guarda los registros de documentos y el contenido indexado a estos, como pueden ser nombre del PDF, enlace, ruta local etc,
 - ¿Cómo evitan descargar dos veces el mismo PDF, y cómo evitan que dos archivos distintos con el mismo nombre se sobrescriban? Revisa en `scraper.py` cómo se arma el nombre del archivo y qué campo es único en la tabla.
 
 **6. Criterio de similitud y orden**
