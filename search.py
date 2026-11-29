@@ -55,6 +55,7 @@ def buscar_actas(consulta, umbral_difuso=0.65, limite=25):
         if not texto_norm:
             continue
 
+        if re.search(r"\b" + re.escape(q_norm)+ "r\b", texto_norm):
         if re.search(r"\b" + re.escape(q_norm)+ r"\b", texto_norm):
             puntaje = 1.0
         elif q_norm in texto_norm:
